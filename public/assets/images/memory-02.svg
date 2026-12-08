@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 780">
+<defs><linearGradient id="bg2" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#f7dfe5"/><stop offset="1" stop-color="#f5d9c6"/></linearGradient><linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d89daf"/><stop offset="1" stop-color="#9c7895"/></linearGradient></defs>
+<rect width="720" height="780" fill="url(#bg2)"/><circle cx="165" cy="170" r="78" fill="#fff0d9" opacity=".85"/><path d="M0 475 Q145 325 300 470 T720 450 V780 H0Z" fill="#e5b5bd"/><path d="M0 560 Q190 410 370 565 T720 520 V780 H0Z" fill="url(#hill)"/><path d="M0 670 Q170 570 345 660 T720 630 V780 H0Z" fill="#856b89" opacity=".65"/>
+<g transform="translate(365 420)"><path d="M0 12 C-100 -55 -50 -115 0 -58 C50 -115 100 -55 0 12Z" fill="#fff8f4" opacity=".92"/><path d="M-17 26 Q0 48 17 26" stroke="#ce8aa4" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<g fill="#fff8f4"><path d="M540 120 l9 23 23 9-23 9-9 23-9-23-23-9 23-9z"/><path d="M95 340 l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/></g>
+<text x="360" y="735" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#fffaf8" letter-spacing="4">LITTLE JOYS</text>
+</svg>

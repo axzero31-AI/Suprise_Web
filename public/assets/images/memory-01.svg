@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 780">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8dce6"/><stop offset="1" stop-color="#f8eee0"/></linearGradient><radialGradient id="sun"><stop stop-color="#fff4db"/><stop offset="1" stop-color="#f2c9c9"/></radialGradient></defs>
+<rect width="720" height="780" fill="url(#bg)"/><circle cx="520" cy="180" r="115" fill="url(#sun)"/><path d="M0 545 Q145 400 290 545 T720 510 V780 H0Z" fill="#d6b0bd" opacity=".65"/><path d="M0 630 Q180 490 350 630 T720 600 V780 H0Z" fill="#b98fa4" opacity=".55"/><path d="M0 705 Q160 620 350 690 T720 650 V780 H0Z" fill="#9b7993" opacity=".42"/>
+<g fill="#fff8f4" opacity=".9"><circle cx="120" cy="145" r="5"/><circle cx="210" cy="210" r="4"/><circle cx="610" cy="350" r="5"/><circle cx="410" cy="90" r="4"/></g>
+<g transform="translate(340 475)"><path d="M0 50 C-120 -20 -65 -105 0 -45 C65 -105 120 -20 0 50Z" fill="#d984a3" opacity=".9"/><path d="M-80 90 Q0 25 80 90" stroke="#fff8f4" stroke-width="5" fill="none" opacity=".8"/></g>
+<text x="360" y="735" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#fffaf8" letter-spacing="4">OUR LITTLE UNIVERSE</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 780">
+<defs><linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d6e0"/><stop offset=".6" stop-color="#f8e8df"/><stop offset="1" stop-color="#e6d5e6"/></linearGradient></defs>
+<rect width="720" height="780" fill="url(#bg3)"/><circle cx="360" cy="340" r="205" fill="#fff7ef" opacity=".44"/><circle cx="360" cy="340" r="160" fill="none" stroke="#fff9f5" stroke-width="2" opacity=".8"/><circle cx="360" cy="340" r="128" fill="none" stroke="#d99eb3" stroke-width="2" stroke-dasharray="5 13" opacity=".7"/>
+<g transform="translate(360 335)"><path d="M0 102 C-190 -25 -100 -160 0 -76 C100 -160 190 -25 0 102Z" fill="#d98ba9"/><path d="M-60 8 Q0 -42 60 8" stroke="#fcebf0" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-28 40 Q0 62 28 40" stroke="#fcebf0" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+<g fill="#fff9f4"><circle cx="130" cy="145" r="5"/><circle cx="565" cy="165" r="5"/><circle cx="150" cy="545" r="4"/><circle cx="570" cy="560" r="4"/></g>
+<g fill="#d596ad"><path d="M170 250 l8 20 20 8-20 8-8 20-8-20-20-8 20-8z"/><path d="M550 400 l7 18 18 7-18 7-7 18-7-18-18-7 18-7z"/></g>
+<text x="360" y="690" text-anchor="middle" font-family="Georgia,serif" font-size="27" fill="#9b7288" letter-spacing="4">FOREVER TREASURED</text><text x="360" y="730" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#b8879e" font-style="italic">♡ for Uun ♡</text>
+</svg>
