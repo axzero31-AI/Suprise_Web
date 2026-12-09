@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { Heart, QrCode, Sparkles, Stars } from 'lucide-react'
 import ShareQrDialog from './ShareQrDialog'
@@ -8,16 +8,19 @@ export default function EnvelopeIntro({ onEnter }) {
   const flapRef = useRef(null)
   const letterRef = useRef(null)
   const sealRef = useRef(null)
+  const animationContextRef = useRef(null)
   const [phase, setPhase] = useState('closed')
   const [showShareQr, setShowShareQr] = useState(false)
   const busy = phase === 'opening'
   const closeShareQr = useCallback(() => setShowShareQr(false), [])
 
+  useEffect(() => () => animationContextRef.current?.revert(), [])
+
   const openEnvelope = () => {
     if (phase !== 'closed') return
     setPhase('opening')
 
-    const context = gsap.context(() => {
+    animationContextRef.current = gsap.context(() => {
       const timeline = gsap.timeline({
         defaults: { ease: 'power3.inOut' },
         onComplete: onEnter,
@@ -50,7 +53,6 @@ export default function EnvelopeIntro({ onEnter }) {
         .to('.burst-heart', { opacity: 0, y: -100, duration: 0.75, stagger: 0.035 }, '-=0.1')
     }, sceneRef)
 
-    return () => context.revert()
   }
 
   return (
@@ -58,21 +60,20 @@ export default function EnvelopeIntro({ onEnter }) {
       <div className="intro-orb intro-orb-a" />
       <div className="intro-orb intro-orb-b" />
       <div className="intro-grain" />
-
       <header className="intro-topbar">
         <a className="brand" href="#top" aria-label="Untuk Uun">
           <span className="brand-mark"><Heart size={15} fill="currentColor" /></span>
           <span>untuk Uun</span>
         </a>
-        <span className="topbar-note">SEBUAH CATATAN KECIL UNTUKMU</span>
+        <span className="topbar-note">UNTUK UUN</span>
       </header>
 
       <section className="intro-center" id="top">
-        <div className="intro-eyebrow"><Sparkles size={14} /> SEBUAH UCAPAN TERIMA KASIH <Heart size={12} fill="currentColor" /></div>
+        <div className="intro-eyebrow"><Sparkles size={14} /> UCAPAN TERIMA KASIH <Heart size={12} fill="currentColor" /></div>
         <h1 className="intro-heading">Ada banyak hal<br /><em>yang ingin kusyukuri.</em></h1>
-        <p className="intro-copy">Khusus untukmu, Uun — sebuah catatan kecil untuk semua hal baik yang kamu bawa.</p>
+        <p className="intro-copy">Uun, ini catatan kecil untuk bilang terima kasih.</p>
 
-        <div className={`envelope-stage ${phase === 'revealed' ? 'is-revealed' : ''}`}>
+        <div className={`envelope-stage ${phase === 'opening' ? 'is-opening' : ''} ${phase === 'revealed' ? 'is-revealed' : ''}`}>
           <div className="envelope-halo" />
           <div className="burst-heart burst-one"><Heart size={19} fill="currentColor" /></div>
           <div className="burst-heart burst-two"><Sparkles size={22} /></div>
@@ -85,11 +86,9 @@ export default function EnvelopeIntro({ onEnter }) {
             <article ref={letterRef} className="envelope-paper">
               <div className="paper-border">
                 <Heart size={21} fill="currentColor" />
-                <span className="paper-kicker">DARI HATI, UNTUKMU</span>
+                <span className="paper-kicker">PESAN UNTUKMU</span>
                 <h2>Terima kasih, Uun.</h2>
                 <div className="paper-rule"><span>♡</span></div>
-                <p>Untuk waktu, tawa, perhatian, dan kebaikan-kebaikan kecilmu yang membuat banyak hari terasa lebih berarti.</p>
-                <span className="paper-sign">Dengan rasa syukur ♡</span>
               </div>
             </article>
             <div className="envelope-front-left" />
@@ -115,12 +114,12 @@ export default function EnvelopeIntro({ onEnter }) {
               </button>
             </div>
           )}
-          {phase === 'closed' && <p className="intro-hint">Ketuk segel hati untuk membuka catatan kecilmu</p>}
-          {phase === 'opening' && <p className="opening-hint">Sebentar, ada sesuatu untukmu…</p>}
+          {phase === 'closed' && <p className="intro-hint">Ketuk hati untuk buka surat</p>}
+          {phase === 'opening' && <p className="opening-hint">Sebentar ya…</p>}
         </div>
       </section>
 
-      <footer className="intro-footer"><span>DITULIS DENGAN</span><Heart size={12} fill="currentColor" /><span>RASA SYUKUR, KHUSUS UNTUKMU</span></footer>
+      <footer className="intro-footer"><span>DARI AKU</span><Heart size={12} fill="currentColor" /><span>UNTUK UUN</span></footer>
       {showShareQr && <ShareQrDialog onClose={closeShareQr} />}
     </main>
   )

@@ -60,9 +60,9 @@ function createHeartTarget() {
 }
 
 const reasons = [
-  { title: 'Senyummu', text: 'Di hari yang berat, tawamu mengingatkanku bahwa hal sederhana pun bisa membawa bahagia.' },
-  { title: 'Caramu hadir', text: 'Kamu tak perlu melakukan hal besar. Kesediaanmu mendengarkan saja sudah membuatku merasa ditemani.' },
-  { title: 'Hatimu', text: 'Kebaikanmu terasa dalam perhatian kecil yang mungkin tak kamu sadari. Semuanya selalu kuingat.' },
+  { title: 'Senyummu', text: 'Tawamu sering bikin hariku lebih ringan.' },
+  { title: 'Caramu hadir', text: 'Makasih sudah mau mendengarkan dan menemani.' },
+  { title: 'Kebaikanmu', text: 'Perhatian kecilmu selalu aku hargai.' },
 ]
 
 function PageControls({ page, onNext, onBack, final = false, onRestart }) {
@@ -117,7 +117,12 @@ export default function ThankYouJourney({ onRestart }) {
   const [matchedPairs, setMatchedPairs] = useState([])
   const [checkingCards, setCheckingCards] = useState(false)
   const [gameMessage, setGameMessage] = useState('Temukan tiga pasangan untuk membuka pesan berikutnya.')
+  const [finalLetterStored, setFinalLetterStored] = useState(false)
   const pageRef = useRef(null)
+  const finalLetterRef = useRef(null)
+  const finalEnvelopeRef = useRef(null)
+  const finalFlapRef = useRef(null)
+  const finalSealRef = useRef(null)
   const totalPages = 13
   const isFinalPage = page === totalPages - 1
   const heartGameComplete = heartGameTaps >= heartGameGoal
@@ -181,8 +186,8 @@ export default function ThankYouJourney({ onRestart }) {
     if (!isHoldingLove || loveMeterComplete || page !== 11) return undefined
 
     const timerId = window.setInterval(() => {
-      setLovePercent((percent) => Math.min(percent + 1, 100))
-    }, 35)
+      setLovePercent((percent) => Math.min(percent + 2, 100))
+    }, 70)
 
     return () => window.clearInterval(timerId)
   }, [isHoldingLove, loveMeterComplete, page])
@@ -190,6 +195,10 @@ export default function ThankYouJourney({ onRestart }) {
   useEffect(() => {
     if (loveMeterComplete) setIsHoldingLove(false)
   }, [loveMeterComplete])
+
+  useEffect(() => {
+    setFinalLetterStored(false)
+  }, [page])
 
   const selectKey = (key) => {
     if (key !== correctKey) {
@@ -248,6 +257,68 @@ export default function ThankYouJourney({ onRestart }) {
   const continueAfterLoveMeter = () => {
     if (!loveMeterComplete) return
     nextPage()
+  }
+
+  const storeFinalLetter = () => {
+    if (finalLetterStored || !finalLetterRef.current) return
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setFinalLetterStored(true)
+      return
+    }
+
+    const context = gsap.context(() => {
+      const timeline = gsap.timeline({
+        onComplete: () => setFinalLetterStored(true),
+      })
+
+      timeline
+        .to(finalEnvelopeRef.current, {
+          y: -8,
+          scale: 1.04,
+          duration: 0.35,
+          ease: 'back.out(1.8)',
+        })
+        .to(finalLetterRef.current, {
+          y: 98,
+          scaleX: 0.88,
+          duration: 0.85,
+          ease: 'power3.in',
+        }, '-=0.05')
+        .to(finalLetterRef.current, {
+          scaleY: 0.25,
+          opacity: 0,
+          duration: 0.28,
+          ease: 'power2.in',
+        })
+        .set(finalFlapRef.current, { zIndex: 5 })
+        .to(finalFlapRef.current, {
+          rotationX: 0,
+          duration: 0.55,
+          ease: 'power2.inOut',
+        })
+        .fromTo(finalSealRef.current,
+          { scale: 0, opacity: 0, y: 8 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.48, ease: 'back.out(2.2)' },
+          '-=0.12',
+        )
+        .to('.final-envelope-spark', {
+          opacity: 1,
+          scale: 1,
+          y: -28,
+          stagger: 0.06,
+          duration: 0.5,
+          ease: 'back.out(2)',
+        }, '-=0.25')
+        .to('.final-envelope-spark', {
+          opacity: 0,
+          y: -48,
+          stagger: 0.04,
+          duration: 0.55,
+        })
+    }, pageRef)
+
+    window.setTimeout(() => context.revert(), 3800)
   }
 
   const selectWordLetter = (letter) => {
@@ -324,7 +395,7 @@ export default function ThankYouJourney({ onRestart }) {
     <main className="journey-shell">
       <div className="journey-topline">
         <a className="journey-brand" href="#journey-start"><Heart size={15} fill="currentColor" /> untuk Uun</a>
-        <span>SEBUAH CATATAN PENUH RASA SYUKUR</span>
+        <span>PESAN UNTUK UUN</span>
       </div>
 
       <div className="journey-progress" aria-label={`Halaman ${page + 1} dari ${totalPages}`}>
@@ -345,15 +416,15 @@ export default function ThankYouJourney({ onRestart }) {
 
         {page === 0 && (
           <div className="cover-content">
-            <span className="journey-kicker journey-animate">UNTUK UUN, DENGAN RASA SYUKUR</span>
+            <span className="journey-kicker journey-animate">UNTUK UUN</span>
             <div className="cover-stationery journey-animate" aria-hidden="true">
               <span className="cover-flower">✿</span>
               <Mail size={58} strokeWidth={1.1} />
               <Feather size={35} strokeWidth={1.1} />
             </div>
-            <h1 className="journey-script cover-title journey-animate">Selamat Datang</h1>
+            <h1 className="journey-script cover-title journey-animate">Hai, Uun.</h1>
             <p className="cover-name journey-animate">UUN</p>
-            <p className="cover-caption journey-animate">Terima kasih, karena hadirmu membuat hal sederhana terasa istimewa.</p>
+            <p className="cover-caption journey-animate">Makasih sudah jadi bagian dari hari-hariku.</p>
           </div>
         )}
 
@@ -369,7 +440,7 @@ export default function ThankYouJourney({ onRestart }) {
                 </button>
               ))}
             </div>
-            <p className="key-hint journey-animate">Satu tanggal kecil, dengan arti yang besar ♡</p>
+            <p className="key-hint journey-animate">Pilih tanggal yang berarti buat kita ♡</p>
           </div>
         )}
 
@@ -405,7 +476,7 @@ export default function ThankYouJourney({ onRestart }) {
             </div>
             <p className="heart-game-status" aria-live="polite">
               {heartGameComplete
-                ? 'Yeay! Lima hati berhasil ditangkap. Pesan manisnya sudah terbuka!'
+                ? 'Yeay! Semua hati tertangkap. Pesan berikutnya terbuka.'
                 : heartGameActive
                   ? 'Tangkap hatinya sebelum kabur!'
                   : heartGameTimeLeft === 0
@@ -427,9 +498,9 @@ export default function ThankYouJourney({ onRestart }) {
         {page === 4 && (
           <div className="word-game-content">
             <span className="journey-kicker journey-animate">TEKA-TEKI HURUF</span>
-            <h1 className="journey-script journey-animate">Rangkai kata manis</h1>
+            <h1 className="journey-script journey-animate">Susun kata ini</h1>
             <p className="word-game-instructions journey-animate">
-              Susun enam huruf menjadi kata yang menggambarkan rasa terima kasih paling dalam.
+              Susun hurufnya jadi kata yang menggambarkan perasaanku.
             </p>
             <div className="word-game-slots" aria-label="Kata yang sudah dirangkai">
               {wordPuzzleAnswer.split('').map((_, index) => {
@@ -543,7 +614,7 @@ export default function ThankYouJourney({ onRestart }) {
             <div className="reveal-number journey-animate" aria-hidden="true"><Heart size={54} fill="currentColor" /></div>
             <img className="reveal-photo journey-animate" src={photos[0]} alt="Ilustrasi kenangan untuk Uun" />
             <h1 className="journey-script journey-animate">Terima Kasih</h1>
-            <p className="reveal-caption journey-animate">Kamu adalah salah satu hal terbaik yang kusyukuri.</p>
+            <p className="reveal-caption journey-animate">Aku senang kamu ada di hidupku.</p>
           </div>
         )}
 
@@ -554,19 +625,19 @@ export default function ThankYouJourney({ onRestart }) {
               <span className="photo-caption">SATU DARI BANYAK KENANGAN</span>
             </div>
             <article className="message-panel journey-animate">
-              <span className="panel-kicker">UNTUK UUN, DENGAN TULUS</span>
+              <span className="panel-kicker">UNTUK UUN</span>
               <h1 className="journey-script">Terima kasih, Uun.</h1>
-              <p>Uun, mungkin aku tidak selalu mengatakannya, tapi aku sungguh bersyukur kamu ada. Terima kasih sudah menjadi tempat berbagi cerita, menghadirkan tawa, dan memberi perhatian dalam hal-hal kecil.</p>
-              <p>Kehadiranmu membuat hari biasa terasa lebih ringan dan hidup terasa lebih berwarna. Semua kebaikan itu kusimpan baik-baik di hati.</p>
-              <p className="message-sign">Kehadiranmu berarti, selalu ♡</p>
+              <p>Mungkin aku jarang bilang, tapi aku senang kamu ada. Makasih sudah mau berbagi cerita, tertawa bareng, dan perhatian sama aku.</p>
+              <p>Hal-hal kecil itu berarti buatku.</p>
+              <p className="message-sign">Makasih ya ♡</p>
             </article>
           </div>
         )}
 
         {page === 7 && (
           <div className="reasons-content">
-            <span className="journey-kicker journey-animate">HAL KECIL YANG TAK PERNAH KULUPAKAN</span>
-            <h1 className="journey-script journey-animate">Istimewanya dirimu</h1>
+            <span className="journey-kicker journey-animate">HAL YANG KUSUKA DARIMU</span>
+            <h1 className="journey-script journey-animate">Makasih untuk hal-hal kecil</h1>
             <div className="reason-grid">
               {reasons.map((reason, index) => (
                 <article className="reason-card journey-animate" key={reason.title}>
@@ -590,12 +661,11 @@ export default function ThankYouJourney({ onRestart }) {
               ))}
             </div>
             <article className="long-note-panel journey-animate">
-              <span className="panel-kicker">SEPESAN DARI HATIKU</span>
-              <h1 className="journey-script">Aku menghargaimu</h1>
-              <p>Terima kasih telah menjadi dirimu—tulus, hangat, dan selalu punya cara membuat sekitar terasa lebih baik.</p>
-              <p>Aku bersyukur untuk setiap cerita, tawa, dan perhatian yang kamu bagikan. Bukan hanya hal besar yang kuingat, melainkan kebaikan kecil yang kamu lakukan tanpa diminta.</p>
-              <p>Semoga dunia membalas kebaikanmu dengan hari-hari yang lembut, hati yang tenang, dan kebahagiaan yang pantas kamu dapatkan.</p>
-              <p className="message-sign">Terima kasih sudah ada, Uun ♡</p>
+              <span className="panel-kicker">UNTUK UUN</span>
+              <h1 className="journey-script">Makasih ya</h1>
+              <p>Makasih untuk cerita, tawa, dan perhatianmu. Aku menghargai semua kebaikan kecil yang kamu lakukan.</p>
+              <p>Semoga hari-harimu menyenangkan dan dikelilingi orang-orang yang baik sama kamu.</p>
+              <p className="message-sign">Senang kamu ada, Uun ♡</p>
             </article>
           </div>
         )}
@@ -618,10 +688,10 @@ export default function ThankYouJourney({ onRestart }) {
               <span className="bouquet-ribbon">♡</span>
             </div>
             <article className="flowers-panel journey-animate">
-              <span className="panel-kicker">BUNGA KECIL UNTUKMU</span>
-              <h1 className="journey-script">Untuk hari-harimu</h1>
-              <p>Bunga ini mungkin tak bisa bicara, jadi biar aku yang bilang: terima kasih karena selalu membawa warna dan kehangatan.</p>
-              <p>Semoga hari-harimu dipenuhi hal-hal lembut, alasan untuk tersenyum, dan orang-orang yang menjagamu setulus kamu menjaga mereka.</p>
+              <span className="panel-kicker">BUAT KAMU</span>
+              <h1 className="journey-script">Makasih, Uun</h1>
+              <p>Makasih sudah bikin hari-hariku lebih menyenangkan.</p>
+              <p>Semoga kamu selalu punya alasan untuk tersenyum dan orang-orang baik di sekitarmu.</p>
               <Sparkles size={22} aria-hidden="true" />
             </article>
           </div>
@@ -630,7 +700,7 @@ export default function ThankYouJourney({ onRestart }) {
         {page === 11 && (
           <div className={`love-meter-content ${loveMeterComplete ? 'is-celebrating' : ''}`}>
             <span className="love-meter-kicker journey-animate">SEBELUM UCAPAN TERAKHIR</span>
-            <h1 className="love-meter-title journey-animate">Sebelum lanjut, aku ingin tahu<br />kamu sayang aku berapa persen?</h1>
+            <h1 className="love-meter-title journey-animate">Seberapa sayang kamu sama aku?</h1>
             <div
               className="love-meter-score journey-animate"
               role="progressbar"
@@ -717,24 +787,49 @@ export default function ThankYouJourney({ onRestart }) {
               <Heart size={24} fill="currentColor" />
               <Sparkles size={27} />
             </div>
-            <span className="journey-kicker journey-animate">UNTUK IMPIAN KITA</span>
-            <h1 className="journey-script journey-animate">Semoga kita menua<br />bersama.</h1>
-            <div className="wish-envelope journey-animate"><Mail size={74} strokeWidth={1} /><Heart size={24} fill="currentColor" /></div>
+            <span className="journey-kicker journey-animate">PESAN TERAKHIR</span>
+            <h1 className="journey-script journey-animate">Semoga banyak cerita lagi.</h1>
+            <div className="final-envelope-action journey-animate">
+              <div ref={finalEnvelopeRef} className={`final-letter-envelope ${finalLetterStored ? 'is-stored' : ''}`}>
+                <span className="final-envelope-spark final-envelope-spark-a" aria-hidden="true">✦</span>
+                <span className="final-envelope-spark final-envelope-spark-b" aria-hidden="true">♡</span>
+                <span className="final-envelope-spark final-envelope-spark-c" aria-hidden="true">✿</span>
+                <div ref={finalLetterRef} className="final-letter">
+                  <Heart size={17} fill="currentColor" />
+                  <span>UNTUK UUN</span>
+                </div>
+                <div className="final-envelope-back" />
+                <div className="final-envelope-left" />
+                <div className="final-envelope-right" />
+                <div className="final-envelope-bottom" />
+                <div ref={finalFlapRef} className="final-envelope-flap" />
+                <div ref={finalSealRef} className="final-envelope-seal">
+                  <Heart size={15} fill="currentColor" />
+                </div>
+              </div>
+              <button
+                className="final-store-button"
+                onClick={storeFinalLetter}
+                disabled={finalLetterStored}
+              >
+                {finalLetterStored ? <><Heart size={14} fill="currentColor" /> Surat tersimpan</> : <><Mail size={15} /> Simpan surat</>}
+              </button>
+            </div>
             <p className="journey-animate">
-              Semoga kita terus berjalan berdampingan—saling menggenggam, bertumbuh, dan merayakan hal-hal sederhana. Aku ingin berbagi banyak musim hidup denganmu, sampai rambut kita memutih dan cerita kita semakin panjang. Semoga impian-impian yang kita jaga bersama, satu per satu, menemukan jalannya. Terima kasih sudah menjadi seseorang yang ingin kupilih, hari ini dan seterusnya, Uun ♡
+              Semoga kita terus berbagi cerita dan hal-hal sederhana. Makasih sudah ada dan jadi bagian dari hari-hariku, Uun ♡
             </p>
           </div>
         )}
       </section>
 
-      <p className="journey-footer">DIBUAT DENGAN RASA SYUKUR <Heart size={12} fill="currentColor" /> KHUSUS UNTUK UUN</p>
+      <p className="journey-footer">UNTUK UUN <Heart size={12} fill="currentColor" /> DARI AKU</p>
 
       {wrongKey && (
         <div className="key-error-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setWrongKey(false) }}>
           <section className="key-error-dialog" role="alertdialog" aria-modal="true" aria-labelledby="wrong-key-title">
             <Frown size={48} strokeWidth={1.4} aria-hidden="true" />
             <h2 id="wrong-key-title" className="journey-script">Belum tepat, Uun.</h2>
-            <p>Coba sekali lagi—pesan kecilmu menunggu ♡</p>
+            <p>Coba lagi ya. Pesan berikutnya menunggu ♡</p>
             <button onClick={() => setWrongKey(false)}>Kembali</button>
           </section>
         </div>

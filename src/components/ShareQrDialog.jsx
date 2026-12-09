@@ -48,12 +48,13 @@ export default function ShareQrDialog({ onClose }) {
         <span className="share-qr-kicker">SEBUAH CATATAN KECIL UNTUK UUN</span>
         <h2 id="share-qr-title">Kode hati untuk Uun</h2>
         <p className="share-qr-copy">Pindai kode ini untuk membuka halaman dari perangkat lain.</p>
-        <div className="share-qr-art" role="img" aria-label="Kode QR bermotif hati untuk membuka halaman Terima Kasih, Uun">
-          <div className="share-qr-heart-silhouette" aria-hidden="true">
-            <QRCodeSVG value={shareUrl} size={280} level="H" includeMargin fgColor="#792d3c" />
+        <div className="share-qr-art" role="img" aria-label="Kode QR berbentuk hati untuk membuka halaman Terima Kasih, Uun">
+          <div className="share-qr-heart-backdrop" aria-hidden="true" />
+          <div className="share-qr-heart-code" aria-hidden="true">
+            <QRCodeSVG value={shareUrl} size={280} level="H" includeMargin fgColor="#792d3c" bgColor="transparent" />
           </div>
-          <div className="share-qr-center">
-            <QRCodeSVG value={shareUrl} size={196} level="H" includeMargin fgColor="#792d3c" title="Kode QR standar untuk membuka halaman Terima Kasih, Uun" />
+          <div className="share-qr-readable-code">
+            <QRCodeSVG value={shareUrl} size={180} level="H" includeMargin fgColor="#792d3c" bgColor="transparent" title="Kode QR standar untuk membuka halaman Terima Kasih, Uun" />
           </div>
         </div>
         {isLocalAddress && (
