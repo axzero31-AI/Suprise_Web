@@ -677,10 +677,10 @@ export default function ThankYouJourney({ onRestart }) {
             </div>
             <article className="message-panel journey-animate">
               <span className="panel-kicker">UNTUK SAYANGKU</span>
-              <h1 className="journey-script">Aku bangga padamu</h1>
-              <p>Seminar Review KKP sudah selesai. Aku tahu kamu sudah berusaha menyiapkannya.</p>
-              <p>Semoga sekarang kamu bisa merasa lega. Istirahat dulu, lalu lanjutkan tahap berikutnya saat siap.</p>
-              <p className="message-sign">Selamat ya. Aku ikut senang.</p>
+              <h1 className="journey-script">Selamat. Beres satu.</h1>
+              <p>Seminar Review KKP sudah lewat. Kamu sampai di sini bukan karena kebetulan—kamu memang sudah mengusahakannya.</p>
+              <p>Nikmati dulu rasanya lega. Tahap berikutnya nanti dipikirkan; deadline juga biasanya setia menunggu.</p>
+              <p className="message-sign">Aku bangga sama kamu. Jangan geer, ini pujian langka. ♡</p>
             </article>
           </div>
         )}

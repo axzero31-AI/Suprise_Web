@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, Heart } from 'lucide-react'
+import { useMusic } from './MusicPlayer'
 
 const correctBirthDate = '090106'
 
 export default function BirthdayGate({ onSuccess }) {
+  const { startMusic } = useMusic()
   const [birthInput, setBirthInput] = useState('')
   const [birthError, setBirthError] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
@@ -30,6 +32,7 @@ export default function BirthdayGate({ onSuccess }) {
     setBirthError(false)
     setIsSuccess(true)
     setShowConfetti(true)
+    void startMusic()
     successTimerRef.current = window.setTimeout(onSuccess, 1250)
   }
 

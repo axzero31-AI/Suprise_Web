@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import BirthdayGate from './components/BirthdayGate'
 import EnvelopeIntro from './components/EnvelopeIntro'
+import { MusicProvider, useMusic } from './components/MusicPlayer'
 import ThankYouJourney from './components/ThankYouJourney'
 
-function App() {
+function AppContent() {
+  const { stopMusic } = useMusic()
   const [birthdayConfirmed, setBirthdayConfirmed] = useState(false)
   const [envelopeOpened, setEnvelopeOpened] = useState(false)
 
@@ -18,6 +20,7 @@ function App() {
   }
 
   const restartJourney = () => {
+    stopMusic()
     setEnvelopeOpened(false)
     setBirthdayConfirmed(false)
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -26,6 +29,14 @@ function App() {
   if (!birthdayConfirmed) return <BirthdayGate onSuccess={continueToEnvelope} />
   if (!envelopeOpened) return <EnvelopeIntro onEnter={enterWebsite} />
   return <ThankYouJourney onRestart={restartJourney} />
+}
+
+function App() {
+  return (
+    <MusicProvider>
+      <AppContent />
+    </MusicProvider>
+  )
 }
 
 export default App

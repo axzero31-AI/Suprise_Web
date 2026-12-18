@@ -70,11 +70,11 @@ Pastikan orang-orang di dalam foto menyetujui penggunaan dan pengunggahannya.
 
 ## Menambahkan musik
 
-File audio tidak disertakan agar kamu bisa memilih lagu yang boleh digunakan. Salin berkas MP3 milikmu atau audio berlisensi ke:
+Musik yang diputar otomatis setelah kata sandi tanggal lahir benar berada di:
 
 `public/assets/music/thank-you.mp3`
 
-Nama berkas harus `thank-you.mp3`. Tombol **Musik kenangan** di kanan atas digunakan untuk memutar atau menjeda musik. Browser biasanya hanya mengizinkan audio mulai setelah pengunjung menekan tombol.
+Untuk mengganti lagu, ganti berkas tersebut dengan MP3 milikmu atau audio berlisensi dan gunakan nama `thank-you.mp3`. Lagu akan berulang otomatis; tombol **Musik kenangan** di kanan atas tetap bisa digunakan untuk menjeda atau memutarnya kembali.
 
 ## Hosting gratis dengan GitHub Pages
 
