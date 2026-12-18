@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ArrowLeft, ArrowRight, Camera, Feather, Heart, Mail, RotateCcw, Sparkles, Stars } from 'lucide-react'
+import MusicPlayer from './MusicPlayer'
 
 const photos = [
   `${import.meta.env.BASE_URL}assets/images/memory-01.svg`,
@@ -459,7 +460,10 @@ export default function ThankYouJourney({ onRestart }) {
       )}
       <div className="journey-topline">
         <a className="journey-brand" href="#journey-start"><Heart size={15} fill="currentColor" /> untuk Uun</a>
-        <span>CONGRATULATION 1/3</span>
+        <div className="journey-top-actions">
+          <span>CONGRATULATION 1/3</span>
+          <MusicPlayer />
+        </div>
       </div>
 
       <div className="journey-progress" aria-label={`Halaman ${page + 1} dari ${totalPages}`}>

@@ -544,6 +544,7 @@ body, .site-shell { background: #fff8fa; }
   font-size: 8px;
   letter-spacing: 1.8px;
 }
+.journey-top-actions { display: flex; align-items: center; gap: 12px; }
 .journey-brand {
   display: inline-flex;
   align-items: center;

@@ -22,13 +22,19 @@ export default function MusicPlayer() {
       setPlaying(true)
       setNotice('')
     } catch {
-      setNotice('Tambahkan berkas thank-you.mp3 ke public/assets/music/')
+      setPlaying(false)
+      setNotice('Musik belum dapat diputar. Coba muat ulang halaman.')
     }
+  }
+
+  const handleAudioError = () => {
+    setPlaying(false)
+    setNotice('Musik belum dapat dimuat. Coba muat ulang halaman.')
   }
 
   return (
     <div className="music-control-wrap">
-      <audio ref={audioRef} src={`${import.meta.env.BASE_URL}assets/music/thank-you.mp3`} loop preload="none" onEnded={() => setPlaying(false)} onError={() => setPlaying(false)} />
+      <audio ref={audioRef} src={`${import.meta.env.BASE_URL}assets/music/thank-you.wav`} loop preload="none" onEnded={() => setPlaying(false)} onError={handleAudioError} />
       <button className={`music-control ${playing ? 'is-playing' : ''}`} onClick={toggleMusic} aria-label={playing ? 'Jeda musik' : 'Putar musik'} title={playing ? 'Jeda musik' : 'Putar musik'}>
         <span className="music-icon">{playing ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}</span>
         <span className="music-label">{playing ? 'Sedang diputar' : 'Musik kenangan'}</span>
