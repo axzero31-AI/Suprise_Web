@@ -1,20 +1,20 @@
 export const memories = [
   {
-    date: 'UNTUK KEHADIRANMU',
-    title: 'Terima kasih sudah hadir',
-    text: 'Kehadiranmu membuat hari-hari biasa terasa lebih hangat. Aku bersyukur pernah mengenal dan berbagi cerita denganmu.',
+    date: 'UNTUK SEMINAR REVIEW',
+    title: 'Kamu berhasil melewati tahap ini',
+    text: 'Seminar Review KKP sudah selesai. Kamu bisa melaluinya, dan itu patut dibanggakan.',
     icon: '✿',
   },
   {
-    date: 'UNTUK SETIAP TAWA',
-    title: 'Hal sederhana yang membahagiakan',
-    text: 'Terima kasih untuk obrolan, tawa, perhatian, dan hal-hal kecil yang mungkin terlihat biasa, tetapi berarti besar bagiku.',
+    date: 'UNTUK KETEKUNANMU',
+    title: 'Tetap melangkah meski melelahkan',
+    text: 'Ada hari yang berat, tetapi kamu tetap mencoba. Itu sudah cukup membuktikan betapa kuatnya kamu.',
     icon: '♡',
   },
   {
-    date: 'UNTUK SEMUA KEBAIKANMU',
-    title: 'Kebaikanmu akan selalu kuingat',
-    text: 'Mungkin aku tak selalu pandai mengatakannya, tapi aku benar-benar menghargai semua dukungan dan kebaikan yang kamu berikan.',
+    date: 'UNTUK LANGKAH SELANJUTNYA',
+    title: '1/3 sudah diraih, lanjutkan!',
+    text: 'Nikmati pencapaian ini. Untuk 2/3 dan 3/3 nanti, jalani satu per satu—aku yakin kamu bisa.',
     icon: '✧',
   },
 ]
@@ -25,4 +25,4 @@ export const gallery = [
   { src: `${import.meta.env.BASE_URL}assets/images/memory-03.svg`, alt: 'Ilustrasi contoh foto kenangan ketiga', caption: 'Momen yang kusyukuri', tag: '03 / RASA SYUKUR' },
 ]
 
-export const thankYouLetter = `Untuk Uun,\n\nAku ingin menyampaikan sesuatu yang mungkin terlalu sering terlupa untuk diucapkan: terima kasih.\n\nTerima kasih untuk waktu yang kamu luangkan, untuk tawa yang kamu bagi, untuk perhatian kecil, dan untuk caramu hadir apa adanya. Hal-hal itu mungkin terasa sederhana bagimu, tapi semuanya berarti besar untukku.\n\nTerima kasih juga sudah menjadi seseorang yang baik, yang mau mendengarkan, mendukung, dan membuat suasana terasa lebih ringan. Aku menghargai setiap kebaikanmu, termasuk yang mungkin tidak pernah kamu sadari.\n\nSemoga semua hal baik yang kamu berikan kembali kepadamu dalam bentuk kebahagiaan, ketenangan, dan orang-orang yang juga menjagamu dengan tulus.\n\nDengan penuh rasa syukur,\nSeseorang yang menghargaimu ♡`
+export const thankYouLetter = `Untuk Uun, sayangku,\n\nSelamat 1/3, Sayang. Kamu sudah menyelesaikan Seminar Review KKP.\n\nAku tahu prosesnya tidak selalu mudah. Kamu tetap berusaha, tetap maju, dan berhasil sampai ke hari ini. Itu patut dibanggakan.\n\nIstirahat dulu dan nikmati pencapaian ini. Untuk 2/3 dan 3/3 berikutnya, jalani pelan-pelan. Aku yakin kamu bisa, dan aku tetap mendukungmu.\n\nAku bangga padamu.\n\nOrang yang selalu ada untukmu ♡`

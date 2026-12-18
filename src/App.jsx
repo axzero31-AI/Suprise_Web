@@ -1,23 +1,31 @@
 import { useState } from 'react'
+import BirthdayGate from './components/BirthdayGate'
 import EnvelopeIntro from './components/EnvelopeIntro'
 import ThankYouJourney from './components/ThankYouJourney'
 
 function App() {
-  const [unlocked, setUnlocked] = useState(false)
+  const [birthdayConfirmed, setBirthdayConfirmed] = useState(false)
+  const [envelopeOpened, setEnvelopeOpened] = useState(false)
+
+  const continueToEnvelope = () => {
+    setBirthdayConfirmed(true)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
 
   const enterWebsite = () => {
-    setUnlocked(true)
+    setEnvelopeOpened(true)
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
   const restartJourney = () => {
-    setUnlocked(false)
+    setEnvelopeOpened(false)
+    setBirthdayConfirmed(false)
     window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
-  return unlocked
-    ? <ThankYouJourney onRestart={restartJourney} />
-    : <EnvelopeIntro onEnter={enterWebsite} />
+  if (!birthdayConfirmed) return <BirthdayGate onSuccess={continueToEnvelope} />
+  if (!envelopeOpened) return <EnvelopeIntro onEnter={enterWebsite} />
+  return <ThankYouJourney onRestart={restartJourney} />
 }
 
 export default App

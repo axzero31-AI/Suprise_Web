@@ -65,14 +65,11 @@ export default function EnvelopeIntro({ onEnter }) {
           <span className="brand-mark"><Heart size={15} fill="currentColor" /></span>
           <span>untuk Uun</span>
         </a>
-        <span className="topbar-note">UNTUK UUN</span>
+        <span className="topbar-note">CONGRATULATION 1/3</span>
       </header>
 
       <section className="intro-center" id="top">
-        <div className="intro-eyebrow"><Sparkles size={14} /> UCAPAN TERIMA KASIH <Heart size={12} fill="currentColor" /></div>
-        <h1 className="intro-heading">Ada banyak hal<br /><em>yang ingin kusyukuri.</em></h1>
-        <p className="intro-copy">Uun, ini catatan kecil untuk bilang terima kasih.</p>
-
+        {phase === 'closed' && <p className="intro-hint envelope-instruction">Ketuk surat di bawah ini untuk membukanya</p>}
         <div className={`envelope-stage ${phase === 'opening' ? 'is-opening' : ''} ${phase === 'revealed' ? 'is-revealed' : ''}`}>
           <div className="envelope-halo" />
           <div className="burst-heart burst-one"><Heart size={19} fill="currentColor" /></div>
@@ -86,8 +83,7 @@ export default function EnvelopeIntro({ onEnter }) {
             <article ref={letterRef} className="envelope-paper">
               <div className="paper-border">
                 <Heart size={21} fill="currentColor" />
-                <span className="paper-kicker">PESAN UNTUKMU</span>
-                <h2>Terima kasih, Uun.</h2>
+                <span className="paper-kicker">UCAPAN UNTUKMU</span>
                 <div className="paper-rule"><span>♡</span></div>
               </div>
             </article>
@@ -114,7 +110,6 @@ export default function EnvelopeIntro({ onEnter }) {
               </button>
             </div>
           )}
-          {phase === 'closed' && <p className="intro-hint">Ketuk hati untuk buka surat</p>}
           {phase === 'opening' && <p className="opening-hint">Sebentar ya…</p>}
         </div>
       </section>
