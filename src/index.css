@@ -81,7 +81,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #d98ba9; outline-offs
   align-self: center;
   width: fit-content;
   max-width: calc(100vw - 36px);
-  margin: 0 0 2px;
+  margin: 0 0 32px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -279,7 +279,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #d98ba9; outline-offs
   .topbar-note { font-size: 7px; letter-spacing: 1.5px; }
   .intro-heading { font-size: clamp(39px, 10vw, 58px); letter-spacing: -1px; }
   .intro-copy { max-width: 290px; font-size: 11px; }
-  .envelope-instruction { margin-bottom: 4px; font-size: 14px; }
+  .envelope-instruction { margin-bottom: 36px; font-size: 14px; }
   .envelope-stage { height: clamp(220px, 42svh, 260px); margin-top: 9px; }
   .envelope-3d { width: min(285px, 79vw); height: 169px; }
   .envelope-paper { height: 235px; }
