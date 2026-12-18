@@ -902,7 +902,7 @@ export default function ThankYouJourney({ onRestart }) {
           <div className="photo-reveal-layout">
             <header className="photo-reveal-heading journey-animate">
               <span className="journey-kicker">MOMEN KECIL YANG BERARTI</span>
-              <h1 className="journey-script">Kenangan Uun</h1>
+              <h1 className="journey-script">Album Momen</h1>
               <p>Ketuk kartu untuk mengungkap foto satu per satu.</p>
             </header>
             <div className="photo-reveal-grid">
