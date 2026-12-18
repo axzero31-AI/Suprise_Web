@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
-import { ArrowLeft, ArrowRight, Feather, Heart, Mail, RotateCcw, Sparkles, Stars } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Camera, Feather, Heart, Mail, RotateCcw, Sparkles, Stars } from 'lucide-react'
 
 const photos = [
   `${import.meta.env.BASE_URL}assets/images/memory-01.svg`,
@@ -78,6 +78,13 @@ const kkpMilestones = [
   { id: 'two', fraction: '2/3', title: 'Langkah berikutnya', status: 'Jalani saat waktunya tiba, satu langkah demi satu langkah.', complete: false },
   { id: 'three', fraction: '3/3', title: 'Garis akhir', status: 'Semoga semua usahamu mengantarmu sampai ke tujuan. Aku tetap mendukungmu.', complete: false },
 ]
+const uunPhotoMemories = [
+  { id: 'seminar-1', src: `${import.meta.env.BASE_URL}images/uun-kkp-01.jpg`, alt: 'Uun membawa laptop dengan materi Seminar Review', caption: 'Satu langkah sudah terlewati' },
+  { id: 'seminar-2', src: `${import.meta.env.BASE_URL}images/uun-kkp-02.jpg`, alt: 'Uun tersenyum bersama laptopnya', caption: 'Bangga pada prosesmu' },
+  { id: 'seminar-3', src: `${import.meta.env.BASE_URL}images/uun-kkp-03.jpg`, alt: 'Uun menunjukkan materi presentasi di laptop', caption: 'Kamu sudah berani mencoba' },
+  { id: 'seminar-4', src: `${import.meta.env.BASE_URL}images/uun-kkp-04.jpg`, alt: 'Uun memegang laptop setelah seminar', caption: 'Momen yang pantas dirayakan' },
+  { id: 'seminar-5', src: `${import.meta.env.BASE_URL}images/uun-kkp-05.jpg`, alt: 'Uun membawa laptop di area pelabuhan', caption: 'Semoga langkah berikutnya dimudahkan' },
+]
 
 function PageControls({ page, onNext, onBack, final = false, onRestart }) {
   return (
@@ -118,6 +125,7 @@ export default function ThankYouJourney({ onRestart }) {
   const [selectedFlower, setSelectedFlower] = useState(null)
   const [selectedEncouragement, setSelectedEncouragement] = useState(null)
   const [selectedMilestone, setSelectedMilestone] = useState('one')
+  const [revealedPhotoIds, setRevealedPhotoIds] = useState([])
   const [burstKey, setBurstKey] = useState(0)
   const [showBurst, setShowBurst] = useState(false)
   const [heartGameTaps, setHeartGameTaps] = useState(0)
@@ -141,7 +149,7 @@ export default function ThankYouJourney({ onRestart }) {
   const finalEnvelopeRef = useRef(null)
   const finalFlapRef = useRef(null)
   const finalSealRef = useRef(null)
-  const totalPages = 6
+  const totalPages = 7
   const isFinalPage = page === totalPages - 1
   const heartGameComplete = heartGameTaps >= heartGameGoal
   const wordValue = wordSelection.map((id) => wordPuzzleLetters.find((letter) => letter.id === id)?.value ?? '').join('')
@@ -418,6 +426,11 @@ export default function ThankYouJourney({ onRestart }) {
 
   const nextPage = () => setPage((currentPage) => Math.min(currentPage + 1, totalPages - 1))
   const previousPage = () => setPage((currentPage) => Math.max(currentPage - 1, 0))
+  const togglePhotoReveal = (photoId) => {
+    setRevealedPhotoIds((current) => current.includes(photoId)
+      ? current.filter((id) => id !== photoId)
+      : [...current, photoId])
+  }
   const gameComplete = matchedPairs.length === memoryFaces.length
 
   return (
@@ -885,6 +898,43 @@ export default function ThankYouJourney({ onRestart }) {
         )}
 
         {page === 5 && (
+          <div className="photo-reveal-layout">
+            <header className="photo-reveal-heading journey-animate">
+              <span className="journey-kicker">MOMEN KECIL YANG BERARTI</span>
+              <h1 className="journey-script">Kenangan Uun</h1>
+              <p>Ketuk kartu untuk mengungkap foto satu per satu.</p>
+            </header>
+            <div className="photo-reveal-grid">
+              {uunPhotoMemories.map((photo, index) => {
+                const isRevealed = revealedPhotoIds.includes(photo.id)
+                return (
+                  <button
+                    className={`photo-reveal-card journey-animate ${isRevealed ? 'is-revealed' : ''}`}
+                    key={photo.id}
+                    type="button"
+                    onClick={() => togglePhotoReveal(photo.id)}
+                    aria-label={`${isRevealed ? 'Sembunyikan' : 'Ungkap'} foto ${index + 1}: ${photo.alt}`}
+                    aria-pressed={isRevealed}
+                  >
+                    <span className="photo-reveal-inner">
+                      <span className="photo-reveal-front" aria-hidden={isRevealed}>
+                        <Camera size={28} aria-hidden="true" />
+                        <span>Ketuk untuk mengungkap</span>
+                        <span className="photo-reveal-number">0{index + 1}</span>
+                      </span>
+                      <span className="photo-reveal-back" aria-hidden={!isRevealed}>
+                        <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+                        <span className="photo-reveal-caption">{photo.caption}</span>
+                      </span>
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        )}
+
+        {page === 6 && (
           <div className="wish-content">
             <div className="wish-sparkles journey-animate" aria-hidden="true">
               <Stars size={31} />
