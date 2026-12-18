@@ -158,14 +158,29 @@ export default function ThankYouJourney({ onRestart }) {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
+    const isMobile = window.matchMedia('(max-width: 700px)').matches
     const context = gsap.context(() => {
+      const pageStart = isMobile
+        ? { opacity: 0, y: 14 }
+        : { opacity: 0, y: 28, scale: 0.92, rotation: -1.4 }
+      const pageEnd = isMobile
+        ? { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }
+        : { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.78, ease: 'back.out(1.4)' }
+
       gsap.fromTo(pageRef.current,
-        { opacity: 0, y: 28, scale: 0.92, rotation: -1.4 },
-        { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.78, ease: 'back.out(1.4)' },
+        pageStart,
+        pageEnd,
       )
       gsap.fromTo('.journey-animate',
         { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, stagger: 0.085, duration: 0.65, delay: 0.08, ease: 'power3.out' },
+        {
+          opacity: 1,
+          y: 0,
+          stagger: isMobile ? 0.045 : 0.085,
+          duration: isMobile ? 0.48 : 0.65,
+          delay: 0.08,
+          ease: 'power3.out',
+        },
       )
     }, pageRef)
 

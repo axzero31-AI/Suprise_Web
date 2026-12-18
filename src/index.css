@@ -2342,3 +2342,19 @@ body, .site-shell { background: #fff8fa; }
   .share-qr-dialog { padding: 31px 18px 19px; }
   .share-qr-art { width: min(280px, 82vw); height: min(280px, 82vw); }
 }
+
+@media (max-width: 700px) {
+  .intro-orb { filter: blur(42px); animation: none; }
+  .intro-grain { opacity: .07; }
+  .envelope-halo { filter: blur(22px); animation-duration: 4s; }
+  .intro-action-buttons .primary-button { animation: none; }
+  .journey-shell::after { inset: 0; opacity: .6; animation: none; }
+  .journey-stamp, .cover-title, .reveal-photo { animation: none; }
+  .page-doodle { animation-duration: 5.2s; }
+  .birthday-ambience span { animation-duration: 8s; }
+  .birthday-gate-heart { animation-duration: 2.6s; }
+  .journey-confetti span { text-shadow: none; animation-duration: 1.05s; }
+  .journey-confetti span:nth-child(n + 17) { display: none; }
+  .digital-flower-button, .bouquet-flower, .wish-envelope { animation-duration: 4s; }
+  .share-qr-backdrop { backdrop-filter: none; }
+}
