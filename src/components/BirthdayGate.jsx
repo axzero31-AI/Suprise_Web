@@ -98,7 +98,7 @@ export default function BirthdayGate({ onSuccess }) {
             </button>
           </div>
           <p className={`birthday-feedback ${birthError ? 'has-error' : ''}`} aria-live="polite">
-            {birthError ? 'Belum tepat, coba lagi ya.' : isSuccess ? 'Benar! Surprise-nya terbuka…' : ' '}
+            {birthError ? 'Belum tepat, coba lagi ya.' : isSuccess ? 'Benar. Silakan lanjut.' : ' '}
           </p>
         </div>
       </section>
