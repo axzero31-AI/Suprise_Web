@@ -62,29 +62,29 @@ const reasons = [
   { title: 'Dirimu', text: 'Tenang, tulus, dan tetap berusaha jadi dirimu.' },
 ]
 const digitalFlowers = [
-  { name: 'Ketekunan', symbol: '🌷', message: 'Kamu tetap berusaha meski lelah. Itu patut dibanggakan.', left: '14%', top: '24%' },
-  { name: 'Keberanian', symbol: '🌼', message: 'Kamu sudah berani maju meski gugup.', left: '32%', top: '10%' },
-  { name: 'Harapan', symbol: '🌻', message: 'Semoga tahap berikutnya berjalan lancar.', left: '50%', top: '4%' },
-  { name: 'Istirahat', symbol: '🌸', message: 'Kalau lelah, istirahat sebentar juga boleh.', left: '68%', top: '10%' },
-  { name: 'Dukungan', symbol: '🌹', message: 'Kalau ingin cerita, aku siap mendengarkan.', left: '86%', top: '24%' },
+  { name: 'Ketekunan', symbol: '🌷', message: 'Kamu tetap melangkah meski lelah. Aku bangga dengan usahamu.', left: '14%', top: '24%' },
+  { name: 'Keberanian', symbol: '🌼', message: 'Berani maju saat gugup bukan hal kecil. Kamu sudah melakukannya.', left: '32%', top: '10%' },
+  { name: 'Harapan', symbol: '🌻', message: 'Semoga langkah berikutnya membawamu semakin dekat pada impianmu.', left: '50%', top: '4%' },
+  { name: 'Istirahat', symbol: '🌸', message: 'Kamu boleh berhenti sebentar untuk bernapas. Istirahat juga bagian dari perjuangan.', left: '68%', top: '10%' },
+  { name: 'Dukungan', symbol: '🌹', message: 'Apa pun yang menantimu, kamu tidak sendirian. Aku akan selalu mendukungmu.', left: '86%', top: '24%' },
 ]
 const encouragements = [
-  { id: 'tired', label: 'Aku lelah', symbol: '☁', message: 'Kalau lelah, istirahat dulu. Lanjut lagi saat kamu siap.' },
-  { id: 'doubt', label: 'Aku ragu', symbol: '♡', message: 'Wajar merasa ragu. Kamu sudah menyelesaikan satu tahap; lanjutkan pelan-pelan.' },
-  { id: 'proud', label: 'Aku berhasil', symbol: '✦', message: 'Selamat, satu tahap sudah selesai. Nikmati dulu pencapaianmu.' },
+  { id: 'tired', label: 'Aku lelah', symbol: '☁', message: 'Kamu boleh istirahat. Tidak perlu menyelesaikan semuanya hari ini. Terima kasih sudah berusaha sejauh ini.' },
+  { id: 'doubt', label: 'Aku ragu', symbol: '♡', message: 'Ragu bukan berarti kamu tidak mampu. Ingat, kamu sudah menyelesaikan 1/3. Satu langkah kecil lagi juga berarti.' },
+  { id: 'proud', label: 'Aku berhasil', symbol: '✦', message: 'Kamu layak bangga pada dirimu sendiri. Rayakan sebentar, tarik napas, lalu lanjutkan saat siap.' },
 ]
 const kkpMilestones = [
-  { id: 'one', fraction: '1/3', title: 'Seminar Review', status: 'Seminar Review selesai. Satu tahap sudah kamu lewati.', complete: true },
-  { id: 'two', fraction: '2/3', title: 'Langkah berikutnya', status: 'Lanjutkan saat siap, satu langkah setiap waktu.', complete: false },
-  { id: 'three', fraction: '3/3', title: 'Garis akhir', status: 'Semoga tahap terakhir berjalan lancar.', complete: false },
+  { id: 'one', fraction: '1/3', title: 'Seminar Review', status: 'Selesai hari ini. Kamu sudah berani dan berhasil melewatinya.', complete: true },
+  { id: 'two', fraction: '2/3', title: 'Langkah berikutnya', status: 'Jalani saat waktunya tiba, satu langkah demi satu langkah.', complete: false },
+  { id: 'three', fraction: '3/3', title: 'Garis akhir', status: 'Semoga semua usahamu mengantarmu sampai ke tujuan. Aku tetap mendukungmu.', complete: false },
 ]
 const uunPhotoMemories = [
-  { id: 'seminar-1', src: `${import.meta.env.BASE_URL}images/uun-kkp-01.jpg`, alt: 'Uun membawa laptop dengan materi Seminar Review', caption: 'Tahap pertama selesai' },
-  { id: 'seminar-2', src: `${import.meta.env.BASE_URL}images/uun-kkp-02-v2.jpg`, alt: 'Uun mengedipkan mata sambil menunjuk laptopnya', caption: 'Momen Seminar Review' },
-  { id: 'seminar-3', src: `${import.meta.env.BASE_URL}images/uun-kkp-03.jpg`, alt: 'Uun menunjukkan materi presentasi di laptop', caption: 'Saat presentasi' },
-  { id: 'seminar-4', src: `${import.meta.env.BASE_URL}images/uun-kkp-04.jpg`, alt: 'Uun memegang laptop setelah seminar', caption: 'Setelah seminar' },
-  { id: 'seminar-5', src: `${import.meta.env.BASE_URL}images/uun-kkp-05.jpg`, alt: 'Uun membawa laptop di area pelabuhan', caption: 'Di area pelabuhan' },
-  { id: 'seminar-6', src: `${import.meta.env.BASE_URL}images/uun-kkp-06.jpg`, alt: 'Uun memegang laptop dengan latar area pelabuhan', caption: 'Semoga tahap berikutnya lancar' },
+  { id: 'seminar-1', src: `${import.meta.env.BASE_URL}images/uun-kkp-01.jpg`, alt: 'Uun membawa laptop dengan materi Seminar Review', caption: 'Satu langkah sudah terlewati' },
+  { id: 'seminar-2', src: `${import.meta.env.BASE_URL}images/uun-kkp-02-v2.jpg`, alt: 'Uun mengedipkan mata sambil menunjuk laptopnya', caption: 'Bangga pada prosesmu' },
+  { id: 'seminar-3', src: `${import.meta.env.BASE_URL}images/uun-kkp-03.jpg`, alt: 'Uun menunjukkan materi presentasi di laptop', caption: 'Kamu sudah berani mencoba' },
+  { id: 'seminar-4', src: `${import.meta.env.BASE_URL}images/uun-kkp-04.jpg`, alt: 'Uun memegang laptop setelah seminar', caption: 'Momen yang pantas dirayakan' },
+  { id: 'seminar-5', src: `${import.meta.env.BASE_URL}images/uun-kkp-05.jpg`, alt: 'Uun membawa laptop di area pelabuhan', caption: 'Semoga langkah berikutnya dimudahkan' },
+  { id: 'seminar-6', src: `${import.meta.env.BASE_URL}images/uun-kkp-06.jpg`, alt: 'Uun memegang laptop dengan latar area pelabuhan', caption: 'Perjalanan ini terus berlanjut' },
 ]
 
 function PageControls({ page, onNext, onBack, final = false, onRestart }) {
@@ -487,7 +487,7 @@ export default function ThankYouJourney({ onRestart }) {
               <Feather size={35} strokeWidth={1.1} />
             </div>
             <h1 className="journey-script cover-title journey-animate">Congrat’s<br />1/3 nya sayang</h1>
-            <p className="cover-caption journey-animate">Seminar Review KKP selesai. Aku ikut senang dan bangga.</p>
+            <p className="cover-caption journey-animate">Aku tahu kamu sudah berusaha. Aku bangga padamu.</p>
           </div>
         )}
 
@@ -674,9 +674,9 @@ export default function ThankYouJourney({ onRestart }) {
             <article className="message-panel journey-animate">
               <span className="panel-kicker">UNTUK SAYANGKU</span>
               <h1 className="journey-script">Aku bangga padamu</h1>
-              <p>Seminar Review KKP sudah selesai. Aku tahu kamu sudah berusaha menyiapkannya.</p>
-              <p>Semoga sekarang kamu bisa merasa lega. Istirahat dulu, lalu lanjutkan tahap berikutnya saat siap.</p>
-              <p className="message-sign">Selamat ya. Aku ikut senang.</p>
+              <p>Aku tahu Seminar Review KKP bukan cuma soal berdiri dan presentasi. Ada waktu, tenaga, dan rasa gugup yang kamu lewati untuk sampai di sini.</p>
+              <p>Mungkin belum semuanya sempurna, tapi kamu sudah berani mencoba dan menyelesaikannya. Itu berarti banyak. Sekarang, kamu pantas merasa lega.</p>
+              <p className="message-sign">Aku selalu percaya sama kamu ♡</p>
             </article>
           </div>
         )}
@@ -846,9 +846,9 @@ export default function ThankYouJourney({ onRestart }) {
 
         {page === 3 && (
           <div className="mood-support-layout">
-            <span className="journey-kicker journey-animate">PESAN SINGKAT UNTUKMU</span>
-            <h1 className="journey-script journey-animate">Butuh semangat?</h1>
-            <p className="mood-support-hint journey-animate">Pilih yang paling sesuai dengan perasaanmu.</p>
+            <span className="journey-kicker journey-animate">BUKA SAAT KAMU BUTUH SEMANGAT</span>
+            <h1 className="journey-script journey-animate">Untuk hari-hari berat</h1>
+            <p className="mood-support-hint journey-animate">Apa yang kamu rasakan hari ini?</p>
             <div className="mood-support-options journey-animate" role="group" aria-label="Pilih pesan penyemangat">
               {encouragements.map((encouragement) => (
                 <button
@@ -865,16 +865,16 @@ export default function ThankYouJourney({ onRestart }) {
             <div className={`mood-support-message ${selectedEncouragement ? 'has-message' : ''}`} aria-live="polite">
               {selectedEncouragement
                 ? <p key={selectedEncouragement.id}>{selectedEncouragement.message}</p>
-                : <p>Ketuk salah satu pilihan.</p>}
+                : <p>Ketuk salah satu pilihan. Ada pesan kecil untukmu ♡</p>}
             </div>
           </div>
         )}
 
         {page === 4 && (
           <div className="milestone-map-layout">
-            <span className="journey-kicker journey-animate">PERJALANAN KKP</span>
+            <span className="journey-kicker journey-animate">LANGKAH DEMI LANGKAH</span>
             <h1 className="journey-script journey-animate">Perjalanan KKP-mu</h1>
-            <p className="milestone-map-hint journey-animate">Satu tahap sudah selesai. Berikutnya, lanjut pelan-pelan.</p>
+            <p className="milestone-map-hint journey-animate">Setiap tahap membawamu lebih dekat ke tujuan.</p>
             <div className="milestone-track journey-animate" role="group" aria-label="Pilih tahap perjalanan KKP">
               <span className="milestone-track-line" aria-hidden="true" />
               {kkpMilestones.map((milestone) => (
@@ -901,9 +901,9 @@ export default function ThankYouJourney({ onRestart }) {
         {page === 5 && (
           <div className="photo-reveal-layout">
             <header className="photo-reveal-heading journey-animate">
-              <span className="journey-kicker">FOTO SEMINAR REVIEW</span>
-              <h1 className="journey-script">Momen KKP</h1>
-              <p>Ketuk kartu untuk melihat fotonya.</p>
+              <span className="journey-kicker">MOMEN KECIL YANG BERARTI</span>
+              <h1 className="journey-script">Kenangan Uun</h1>
+              <p>Ketuk kartu untuk mengungkap foto satu per satu.</p>
             </header>
             <div className="photo-reveal-grid">
               {uunPhotoMemories.map((photo, index) => {
@@ -920,7 +920,7 @@ export default function ThankYouJourney({ onRestart }) {
                     <span className="photo-reveal-inner">
                       <span className="photo-reveal-front" aria-hidden={isRevealed}>
                         <Camera size={28} aria-hidden="true" />
-                        <span>Ketuk untuk melihat</span>
+                        <span>Ketuk untuk mengungkap</span>
                         <span className="photo-reveal-number">0{index + 1}</span>
                       </span>
                       <span className="photo-reveal-back" aria-hidden={!isRevealed}>
@@ -942,8 +942,8 @@ export default function ThankYouJourney({ onRestart }) {
               <Heart size={24} fill="currentColor" />
               <Sparkles size={27} />
             </div>
-            <span className="journey-kicker journey-animate">PENUTUP</span>
-            <h1 className="journey-script journey-animate">Satu tahap sudah selesai</h1>
+            <span className="journey-kicker journey-animate">PESAN TERAKHIR</span>
+            <h1 className="journey-script journey-animate">Aku selalu percaya padamu</h1>
             <div className="final-envelope-action journey-animate">
               <div ref={finalEnvelopeRef} className={`final-letter-envelope ${finalLetterStored ? 'is-stored' : ''}`}>
                 <span className="final-envelope-spark final-envelope-spark-a" aria-hidden="true">✦</span>
@@ -971,7 +971,7 @@ export default function ThankYouJourney({ onRestart }) {
               </button>
             </div>
             <p className="journey-animate">
-              Selamat ya, satu dari tiga tahap sudah selesai. Semoga tahap berikutnya berjalan lancar. Istirahat dulu dan nikmati pencapaianmu hari ini.
+              Selamat 1/3, Sayang. Hari ini kamu sudah berani, berusaha, lalu berhasil melewati satu tahap lagi. Apa pun yang menunggu di 2/3 dan 3/3, kamu tidak harus menghadapinya sendirian. Aku akan tetap di sini, mendukungmu. ♡
             </p>
           </div>
         )}

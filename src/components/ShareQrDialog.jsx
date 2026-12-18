@@ -45,9 +45,9 @@ export default function ShareQrDialog({ onClose }) {
         <button ref={closeButtonRef} className="share-qr-close" onClick={onClose} aria-label="Tutup kode QR">
           <X size={18} />
         </button>
-        <span className="share-qr-kicker">KHUSUS UNTUK UUN</span>
-        <h2 id="share-qr-title">Bagikan halaman ini</h2>
-        <p className="share-qr-copy">Pindai QR untuk membuka situs ini dari perangkat lain.</p>
+        <span className="share-qr-kicker">SEBUAH CATATAN KECIL UNTUK UUN</span>
+        <h2 id="share-qr-title">Kado kecil untuk Uun</h2>
+        <p className="share-qr-copy">Pindai kode ini untuk membuka halaman dari perangkat lain.</p>
         <div className="share-qr-art" role="img" aria-label="Kode QR berbentuk hati untuk membuka halaman Terima Kasih, Uun">
           <div className="share-qr-heart-backdrop" aria-hidden="true" />
           <div className="share-qr-heart-code" aria-hidden="true">
