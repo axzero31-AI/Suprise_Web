@@ -84,6 +84,7 @@ const uunPhotoMemories = [
   { id: 'seminar-3', src: `${import.meta.env.BASE_URL}images/uun-kkp-03.jpg`, alt: 'Uun menunjukkan materi presentasi di laptop', caption: 'Kamu sudah berani mencoba' },
   { id: 'seminar-4', src: `${import.meta.env.BASE_URL}images/uun-kkp-04.jpg`, alt: 'Uun memegang laptop setelah seminar', caption: 'Momen yang pantas dirayakan' },
   { id: 'seminar-5', src: `${import.meta.env.BASE_URL}images/uun-kkp-05.jpg`, alt: 'Uun membawa laptop di area pelabuhan', caption: 'Semoga langkah berikutnya dimudahkan' },
+  { id: 'seminar-6', src: `${import.meta.env.BASE_URL}images/uun-kkp-06.jpg`, alt: 'Uun memegang laptop dengan latar area pelabuhan', caption: 'Perjalanan ini terus berlanjut' },
 ]
 
 function PageControls({ page, onNext, onBack, final = false, onRestart }) {
