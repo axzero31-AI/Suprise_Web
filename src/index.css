@@ -679,9 +679,9 @@ body, .site-shell { background: #fff8fa; }
   align-items: center;
   gap: clamp(22px, 4vw, 44px);
 }
-.message-photo-wrap { position: relative; padding: 10px 10px 35px; background: #fffefa; box-shadow: 0 13px 30px rgba(62, 42, 33, .17); transform: rotate(-3deg); }
+.message-photo-wrap { position: relative; padding: 10px 10px 12px; background: #fffefa; box-shadow: 0 13px 30px rgba(62, 42, 33, .17); transform: rotate(-3deg); }
 .message-photo-wrap img { display: block; width: 100%; aspect-ratio: .86; object-fit: cover; }
-.photo-caption { position: absolute; right: 5px; bottom: 12px; left: 5px; color: #79625b; font-size: 7px; letter-spacing: 1.4px; text-align: center; }
+.photo-caption { display: block; margin: 12px 4px 0; color: #79625b; font-size: 7px; letter-spacing: 1px; line-height: 1.45; text-align: center; }
 .message-panel, .long-note-panel, .flowers-panel {
   padding: clamp(22px, 3vw, 34px);
   border: 2px solid rgba(255,255,255,.8);
@@ -933,7 +933,7 @@ body, .site-shell { background: #fff8fa; }
   .journey-subtitle { font-size: 13px; }
   .reveal-content h1 { font-size: clamp(59px, 14vw, 83px); }
   .message-layout, .long-note-layout, .flowers-layout { display: flex; flex-direction: column; justify-content: center; gap: 19px; }
-  .message-photo-wrap { width: min(60%, 205px); padding-bottom: 28px; }
+  .message-photo-wrap { width: min(60%, 205px); padding-bottom: 12px; }
   .message-panel, .long-note-panel, .flowers-panel { width: 100%; padding: 20px; border-radius: 14px; }
   .message-panel h1, .long-note-panel h1, .flowers-panel h1 { font-size: 48px; }
   .message-panel p, .long-note-panel p, .flowers-panel p { font-size: 11px; line-height: 1.7; }
