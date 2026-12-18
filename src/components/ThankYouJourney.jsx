@@ -674,9 +674,9 @@ export default function ThankYouJourney({ onRestart }) {
             <article className="message-panel journey-animate">
               <span className="panel-kicker">UNTUK SAYANGKU</span>
               <h1 className="journey-script">Aku bangga padamu</h1>
-              <p>Aku tahu Seminar Review KKP bukan cuma soal berdiri dan presentasi. Ada waktu, tenaga, dan rasa gugup yang kamu lewati untuk sampai di sini.</p>
-              <p>Mungkin belum semuanya sempurna, tapi kamu sudah berani mencoba dan menyelesaikannya. Itu berarti banyak. Sekarang, kamu pantas merasa lega.</p>
-              <p className="message-sign">Aku selalu percaya sama kamu ♡</p>
+              <p>Seminar Review KKP sudah selesai. Aku tahu kamu sudah berusaha menyiapkannya.</p>
+              <p>Semoga sekarang kamu bisa merasa lega. Istirahat dulu, lalu lanjutkan tahap berikutnya saat siap.</p>
+              <p className="message-sign">Selamat ya. Aku ikut senang.</p>
             </article>
           </div>
         )}
@@ -942,8 +942,8 @@ export default function ThankYouJourney({ onRestart }) {
               <Heart size={24} fill="currentColor" />
               <Sparkles size={27} />
             </div>
-            <span className="journey-kicker journey-animate">PESAN TERAKHIR</span>
-            <h1 className="journey-script journey-animate">Aku selalu percaya padamu</h1>
+            <span className="journey-kicker journey-animate">PENUTUP</span>
+            <h1 className="journey-script journey-animate">Satu tahap sudah selesai</h1>
             <div className="final-envelope-action journey-animate">
               <div ref={finalEnvelopeRef} className={`final-letter-envelope ${finalLetterStored ? 'is-stored' : ''}`}>
                 <span className="final-envelope-spark final-envelope-spark-a" aria-hidden="true">✦</span>
@@ -971,7 +971,7 @@ export default function ThankYouJourney({ onRestart }) {
               </button>
             </div>
             <p className="journey-animate">
-              Selamat 1/3, Sayang. Hari ini kamu sudah berani, berusaha, lalu berhasil melewati satu tahap lagi. Apa pun yang menunggu di 2/3 dan 3/3, kamu tidak harus menghadapinya sendirian. Aku akan tetap di sini, mendukungmu. ♡
+              Selamat ya, satu dari tiga tahap sudah selesai. Semoga tahap berikutnya berjalan lancar. Istirahat dulu dan nikmati pencapaianmu hari ini.
             </p>
           </div>
         )}
