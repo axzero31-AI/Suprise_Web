@@ -114,7 +114,7 @@ export default function EnvelopeIntro({ onEnter }) {
         </div>
       </section>
 
-      <footer className="intro-footer"><span>DARI AKU</span><Heart size={12} fill="currentColor" /><span>UNTUK UUN</span></footer>
+      <footer className="intro-footer"><span>DARI ABBAS</span><Heart size={12} fill="currentColor" /><span>UNTUK UUN</span></footer>
       {showShareQr && <ShareQrDialog onClose={closeShareQr} />}
     </main>
   )

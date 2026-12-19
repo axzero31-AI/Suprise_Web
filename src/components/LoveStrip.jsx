@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import TypewriterText from './TypewriterText'
 
 const moods = [
   { emoji: '☀️', label: 'Kehadiranmu', message: 'Terima kasih sudah hadir dan membuat banyak hari terasa lebih hangat.' },
@@ -27,7 +28,9 @@ export default function LoveStrip() {
         ))}
       </div>
       <p className="mood-message" aria-live="polite">
-        {selectedMood ? selectedMood.message : 'Pilih satu hal, ada catatan kecil untukmu ♡'}
+        <TypewriterText key={selectedMood?.label ?? 'default'} speed={55}>
+          {selectedMood ? selectedMood.message : 'Pilih satu hal, ada catatan kecil untukmu ♡'}
+        </TypewriterText>
       </p>
     </section>
   )

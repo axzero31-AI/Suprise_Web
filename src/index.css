@@ -20,6 +20,7 @@
 }
 
 * { box-sizing: border-box; }
+.typewriter-text { position: relative; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 body { margin: 0; min-width: 320px; min-height: 100vh; overflow-x: hidden; }
 button, a { font: inherit; }

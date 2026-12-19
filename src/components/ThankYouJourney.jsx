@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ArrowLeft, ArrowRight, Camera, Feather, Heart, Mail, RotateCcw, Sparkles, Stars } from 'lucide-react'
 import MusicPlayer from './MusicPlayer'
+import TypewriterText from './TypewriterText'
 
 const photos = [
   `${import.meta.env.BASE_URL}assets/images/memory-01.svg`,
@@ -526,13 +527,15 @@ export default function ThankYouJourney({ onRestart }) {
               )}
             </div>
             <p className="heart-game-status" aria-live="polite">
-              {heartGameComplete
-                ? 'Semua hati tertangkap. Kamu juga hebat.'
-                : heartGameActive
-                  ? 'Tangkap hatinya sebelum kabur!'
-                  : heartGameTimeLeft === 0
-                    ? 'Waktunya habis! Coba lagi, hatinya masih menunggu.'
-                    : 'Tangkap semua hati, lalu lanjutkan.'}
+              <TypewriterText key={`${heartGameComplete}-${heartGameActive}-${heartGameTimeLeft === 0}`} speed={55}>
+                {heartGameComplete
+                  ? 'Semua hati tertangkap. Kamu juga hebat.'
+                  : heartGameActive
+                    ? 'Tangkap hatinya sebelum kabur!'
+                    : heartGameTimeLeft === 0
+                      ? 'Waktunya habis! Coba lagi, hatinya masih menunggu.'
+                      : 'Tangkap semua hati, lalu lanjutkan.'}
+              </TypewriterText>
             </p>
             {heartGameComplete ? (
               <button className="journey-next heart-game-action" onClick={nextPage}>
@@ -621,7 +624,9 @@ export default function ThankYouJourney({ onRestart }) {
                 )
               })}
             </div>
-            <p className="game-status" aria-live="polite">{gameMessage}</p>
+            <p className="game-status" aria-live="polite">
+              <TypewriterText key={gameMessage} speed={55}>{gameMessage}</TypewriterText>
+            </p>
             {gameComplete && (
               <button className="journey-next game-next" onClick={nextPage}>
                 Buka pesan berikutnya <ArrowRight size={15} />
@@ -650,7 +655,9 @@ export default function ThankYouJourney({ onRestart }) {
             ) : (
               <div className="quiz-game-complete" aria-hidden="true">✦♡✿</div>
             )}
-            <p className="quiz-game-feedback" aria-live="polite">{quizFeedback}</p>
+            <p className="quiz-game-feedback" aria-live="polite">
+              <TypewriterText key={quizFeedback} speed={55}>{quizFeedback}</TypewriterText>
+            </p>
             {quizComplete && (
               <button className="journey-next quiz-game-next" onClick={nextPage}>
                 Lanjutkan cerita <ArrowRight size={15} />
@@ -677,10 +684,24 @@ export default function ThankYouJourney({ onRestart }) {
             </div>
             <article className="message-panel journey-animate">
               <span className="panel-kicker">UNTUK SAYANGKU</span>
-              <h1 className="journey-script">Selamat. Beres satu.</h1>
-              <p>Seminar Review KKP sudah lewat. Kamu sampai di sini bukan karena kebetulan—kamu memang sudah mengusahakannya.</p>
-              <p>Nikmati dulu rasanya lega. Tahap berikutnya nanti dipikirkan; deadline juga biasanya setia menunggu.</p>
-              <p className="message-sign">Aku bangga sama kamu. Jangan geer, ini pujian langka. ♡</p>
+              <h1 className="journey-script">
+                <TypewriterText key={`message-title-${page}`} speed={85}>Selamat. Beres satu.</TypewriterText>
+              </h1>
+              <p>
+                <TypewriterText key={`message-first-${page}`} speed={55} startDelay={2200}>
+                  Seminar Review KKP sudah Beres. Kamu sampai di sini murni karena usaha bukan hoki. Bagus sih, tapi jangan kaget, aku emang sudah tahu kamu bisa.
+                </TypewriterText>
+              </p>
+              <p>
+                <TypewriterText key={`message-second-${page}`} speed={55} startDelay={10500}>
+                  Istirahat dulu, nggak usah sok kuat mikirin tahap selanjutnya.
+                </TypewriterText>
+              </p>
+              <p className="message-sign">
+                <TypewriterText key={`message-sign-${page}`} speed={55} startDelay={15500}>
+                  Jujur agak bangga. Jangan geer dan nggak usah senyum-senyum baca ini—jatah pujian bulan ini sudah habis. ♡
+                </TypewriterText>
+              </p>
             </article>
           </div>
         )}
@@ -756,7 +777,7 @@ export default function ThankYouJourney({ onRestart }) {
               {selectedFlower ? (
                 <>
                   <span className="flower-meaning-label">BUNGA {selectedFlower.name.toUpperCase()}</span>
-                  <p key={selectedFlower.name}>{selectedFlower.message}</p>
+                  <TypewriterText as="p" key={selectedFlower.name} speed={55}>{selectedFlower.message}</TypewriterText>
                 </>
               ) : (
                 <p>Ketuk bunga untuk melihat maknanya ♡</p>
@@ -868,7 +889,7 @@ export default function ThankYouJourney({ onRestart }) {
             </div>
             <div className={`mood-support-message ${selectedEncouragement ? 'has-message' : ''}`} aria-live="polite">
               {selectedEncouragement
-                ? <p key={selectedEncouragement.id}>{selectedEncouragement.message}</p>
+                ? <TypewriterText as="p" key={selectedEncouragement.id} speed={55}>{selectedEncouragement.message}</TypewriterText>
                 : <p>Ketuk salah satu pilihan. Ada pesan kecil untukmu ♡</p>}
             </div>
           </div>
@@ -895,9 +916,13 @@ export default function ThankYouJourney({ onRestart }) {
               ))}
             </div>
             <div className="milestone-message" aria-live="polite">
-              <p key={selectedMilestone}>
+              <TypewriterText
+                as="p"
+                key={selectedMilestone}
+                speed={55}
+              >
                 {kkpMilestones.find((milestone) => milestone.id === selectedMilestone)?.status}
-              </p>
+              </TypewriterText>
             </div>
           </div>
         )}
@@ -981,7 +1006,7 @@ export default function ThankYouJourney({ onRestart }) {
         )}
       </section>
 
-      <p className="journey-footer">UNTUK UUN <Heart size={12} fill="currentColor" /> DARI AKU</p>
+      <p className="journey-footer">UNTUK UUN <Heart size={12} fill="currentColor" /> DARI ABBAS</p>
 
     </main>
   )

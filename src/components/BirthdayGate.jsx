@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, Heart } from 'lucide-react'
 import { useMusic } from './MusicPlayer'
+import { enableTypingSound } from './TypewriterText'
 
 const correctBirthDate = '090106'
 
@@ -32,6 +33,7 @@ export default function BirthdayGate({ onSuccess }) {
     setBirthError(false)
     setIsSuccess(true)
     setShowConfetti(true)
+    enableTypingSound()
     void startMusic()
     successTimerRef.current = window.setTimeout(onSuccess, 1250)
   }

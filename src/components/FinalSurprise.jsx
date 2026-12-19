@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { Gift, Heart, Sparkles, Stars } from 'lucide-react'
+import TypewriterText from './TypewriterText'
 
 export default function FinalSurprise() {
   const [revealed, setRevealed] = useState(false)
@@ -38,7 +39,9 @@ export default function FinalSurprise() {
           <div className="final-message">
             <div className="final-hearts-row"><Heart className="final-heart" size={18} fill="currentColor" /><Heart className="final-heart" size={26} fill="currentColor" /><Heart className="final-heart" size={16} fill="currentColor" /></div>
             <h3>Terima kasih untuk semuanya, Uun.</h3>
-            <p>Kehadiranmu membuat banyak hal terasa lebih baik. Semoga kebaikan yang kamu berikan kembali kepadamu berkali-kali lipat. ♡</p>
+            <TypewriterText as="p" speed={55}>
+              Kehadiranmu membuat banyak hal terasa lebih baik. Semoga kebaikan yang kamu berikan kembali kepadamu berkali-kali lipat. ♡
+            </TypewriterText>
             <span>CATATAN KECIL, RASA SYUKUR YANG BESAR.</span>
           </div>
         )}
